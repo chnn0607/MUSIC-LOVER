@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 MyMusicDNA - AI Music Explorer</title>
+    <link rel="stylesheet" href="css/modern.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-blur"></div>
+    <div class="bg-gradient"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🎵</span>
+                <span class="logo-text">MyMusicDNA</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" onclick="loadPage('home')" class="nav-item active" data-page="home">
+                    <span class="icon">🏠</span>
+                    <span>Accueil</span>
+                </a>
+                <a href="#" onclick="loadPage('search')" class="nav-item" data-page="search">
+                    <span class="icon">🔍</span>
+                    <span>Recherche</span>
+                </a>
+                <a href="#" onclick="loadPage('favorites')" class="nav-item" data-page="favorites">
+                    <span class="icon">❤️</span>
+                    <span>Favoris</span>
+                </a>
+                <a href="#" onclick="loadPage('playlists')" class="nav-item" data-page="playlists">
+                    <span class="icon">🎶</span>
+                    <span>Playlists</span>
+                </a>
+                <a href="#" onclick="loadPage('music-dna')" class="nav-item" data-page="music-dna">
+                    <span class="icon">🧬</span>
+                    <span>Music DNA</span>
+                </a>
+                <a href="#" onclick="loadPage('stats')" class="nav-item" data-page="stats">
+                    <span class="icon">📊</span>
+                    <span>Stats</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="theme-selector">
+                    <label>🎨 Thème</label>
+                    <div class="theme-buttons">
+                        <button onclick="setTheme('dark')" title="Dark" class="theme-btn dark-theme"></button>
+                        <button onclick="setTheme('stars')" title="Étoiles" class="theme-btn stars-theme"></button>
+                        <button onclick="setTheme('love')" title="Amour" class="theme-btn love-theme"></button>
+                        <button onclick="setTheme('music')" title="Musique" class="theme-btn music-theme"></button>
+                        <button onclick="setTheme('rock')" title="Rock" class="theme-btn rock-theme"></button>
+                        <button onclick="setTheme('fun')" title="Fun" class="theme-btn fun-theme"></button>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">🚪 Déconnexion</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1 id="page-title">Accueil</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-stats">
+                        <div class="stat">
+                            <span class="stat-label">Favoris</span>
+                            <span class="stat-value" id="stat-favorites">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Playlists</span>
+                            <span class="stat-value" id="stat-playlists">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pages Container -->
+            <div class="pages-container">
+                <!-- Home Page -->
+                <div id="page-home" class="page active">
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <h1 class="hero-title">Découvrez votre<br><span class="highlight">Music DNA</span></h1>
+                            <p class="hero-subtitle">Explore ta personnalité musicale avec l'IA</p>
+                            <button class="btn btn-primary btn-lg" onclick="generateMusicDNA()">
+                                <span class="btn-icon">🧬</span>
+                                Analyser maintenant
+                            </button>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="dna-animation">
+                                <div class="helix helix-1"></div>
+                                <div class="helix helix-2"></div>
+                                <div class="helix helix-3"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cards-grid">
+                        <div class="card-link" onclick="loadPage('search')">
+                            <div class="card-icon">🔍</div>
+                            <h3>Recherche</h3>
+                            <p>Trouve tes chansons préférées</p>
+                        </div>
+                        <div class="card-link" onclick="loadPage('favorites')">
+                            <div class="card-icon">❤️</div>
+                            <h3>Favoris</h3>
+                            <p>Tes coups de cœur musicaux</p>
+                        </div>
+                        <div class="card-link" onclick="loadPage('playlists')">
+                            <div class="card-icon">🎶</div>
+                            <h3>Playlists</h3>
+                            <p>Organise ta musique</p>
+                        </div>
+                        <div class="card-link" onclick="loadPage('music-dna')">
+                            <div class="card-icon">🧬</div>
+                            <h3>Music DNA</h3>
+                            <p>Analyse détaillée</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Page -->
+                <div id="page-search" class="page">
+                    <div class="search-section">
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="Cherche une chanson, un artiste..." onkeyup="debouncedSearchMusic()">
+                            <button class="search-btn" onclick="searchMusic()">🔍</button>
+                        </div>
+                    </div>
+                    <div id="search-results" class="results-container"></div>
+                </div>
+
+                <!-- Favorites Page -->
+                <div id="page-favorites" class="page">
+                    <div id="favorites-list" class="items-container"></div>
+                </div>
+
+                <!-- Playlists Page -->
+                <div id="page-playlists" class="page">
+                    <button class="btn btn-secondary" onclick="createPlaylist()">➕ Créer une playlist</button>
+                    <div id="playlists-list" class="items-container"></div>
+                </div>
+
+                <!-- Music DNA Page -->
+                <div id="page-music-dna" class="page">
+                    <button class="btn btn-primary" onclick="generateMusicDNA()">🧬 Générer mon Music DNA</button>
+                    <div id="music-dna-result" class="dna-container"></div>
+                </div>
+
+                <!-- Stats Page -->
+                <div id="page-stats" class="page">
+                    <div id="stats-info" class="stats-container"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-card">
+            <button class="auth-close" onclick="closeAuthModal()">✕</button>
+            <div class="auth-logo">
+                <span>🎵</span>
+                <h2>MyMusicDNA</h2>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" onclick="switchTab('login')">Connexion</button>
+                <button class="auth-tab-btn" onclick="switchTab('register')">Inscription</button>
+            </div>
+
+            <form id="tab-login" class="auth-form active">
+                <input type="text" id="login-username" placeholder="Nom d'utilisateur" required>
+                <input type="password" id="login-password" placeholder="Mot de passe" required>
+                <button type="button" class="btn btn-primary btn-full" onclick="handleLogin()">Se connecter</button>
+            </form>
+
+            <form id="tab-register" class="auth-form">
+                <input type="text" id="register-username" placeholder="Nom d'utilisateur" required>
+                <input type="email" id="register-email" placeholder="Email" required>
+                <input type="password" id="register-password" placeholder="Mot de passe" required>
+                <input type="password" id="register-password-confirm" placeholder="Confirmer le mot de passe" required>
+                <button type="button" class="btn btn-primary btn-full" onclick="handleRegister()">S'inscrire</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

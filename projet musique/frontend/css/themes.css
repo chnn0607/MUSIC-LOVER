@@ -1,0 +1,206 @@
+/* ==================== THÈMES ==================== */
+
+/* THÈME 1: DARK MODE (Défaut) */
+body.theme-dark {
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --bg-tertiary: #282828;
+    --accent-color: #1db954;
+    --text-light: #ffffff;
+    --border-color: #282828;
+}
+
+/* THÈME 2: ÉTOILES ✨ */
+body.theme-stars {
+    --bg-primary: #0a0e27;
+    --bg-secondary: #1a1f3a;
+    --bg-tertiary: #2a2f4a;
+    --accent-color: #00d4ff;
+    --text-light: #e0e0ff;
+    --border-color: #3a3f5a;
+}
+
+body.theme-stars {
+    background: radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(100, 200, 255, 0.1) 0%, transparent 50%);
+}
+
+.hero.theme-stars::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #eee, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 60% 70%, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 50% 50%, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 80% 10%, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 90% 60%, #eee, rgba(0, 0, 0, 0));
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+    pointer-events: none;
+}
+
+/* THÈME 3: AMOUR ❤️ */
+body.theme-love {
+    --bg-primary: #220011;
+    --bg-secondary: #441133;
+    --bg-tertiary: #662244;
+    --accent-color: #ff1493;
+    --text-light: #ffe0f0;
+    --border-color: #884466;
+}
+
+body.theme-love {
+    background: linear-gradient(135deg, rgba(255, 20, 147, 0.1) 0%, rgba(220, 20, 60, 0.1) 100%);
+}
+
+/* THÈME 4: MUSIQUE 🎵 */
+body.theme-music {
+    --bg-primary: #0d1b3d;
+    --bg-secondary: #1a2f6d;
+    --bg-tertiary: #2750a0;
+    --accent-color: #00f0ff;
+    --text-light: #e0f4ff;
+    --border-color: #3a60c0;
+}
+
+body.theme-music {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(0, 100, 255, 0.05) 100%);
+}
+
+/* THÈME 5: ROCK 🎸 */
+body.theme-rock {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-tertiary: #404040;
+    --accent-color: #ff6600;
+    --text-light: #ffcc00;
+    --border-color: #553300;
+}
+
+body.theme-rock {
+    background: linear-gradient(135deg, rgba(255, 102, 0, 0.1) 0%, rgba(255, 200, 0, 0.05) 100%);
+}
+
+/* THÈME 6: FUN 😺 */
+body.theme-fun {
+    --bg-primary: #fff3e0;
+    --bg-secondary: #ffe0b2;
+    --bg-tertiary: #ffcc80;
+    --accent-color: #ff6f00;
+    --text-light: #3e2723;
+    --border-color: #ffb74d;
+}
+
+body.theme-fun {
+    background: linear-gradient(135deg, rgba(255, 177, 71, 0.3) 0%, rgba(255, 112, 67, 0.2) 100%);
+}
+
+/* Ajustements pour la lisibilité selon les thèmes */
+body.theme-fun .navbar {
+    background-color: var(--bg-secondary);
+    border-bottom-color: var(--border-color);
+}
+
+body.theme-fun .nav-link {
+    color: var(--text-light);
+}
+
+body.theme-fun .nav-link:hover {
+    color: var(--accent-color);
+}
+
+body.theme-fun input,
+body.theme-fun textarea,
+body.theme-fun select {
+    background-color: var(--bg-primary);
+    color: var(--text-light);
+    border-color: var(--accent-color);
+}
+
+/* Décoration spéciale pour thème FUN */
+body.theme-fun::before {
+    content: '😺 😻 😸 😹 😺';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    font-size: 3rem;
+    opacity: 0.05;
+    white-space: pre-wrap;
+    word-break: break-all;
+    z-index: -1;
+}
+
+/* ==================== TRANSITIONS DE THÈME ==================== */
+body {
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.navbar,
+.sidebar,
+.card,
+.modal-content {
+    transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+}
+
+/* ==================== ANIMATIONS PAR THÈME ==================== */
+
+/* Animation spéciale pour ÉTOILES */
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+body.theme-stars .card {
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+/* Animation spéciale pour MUSIQUE */
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(0, 240, 255, 0);
+    }
+}
+
+body.theme-music .btn-primary:hover {
+    animation: musicPulse 1s ease-in-out;
+}
+
+/* Animation spéciale pour ROCK */
+@keyframes rockShake {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-1deg);
+    }
+    75% {
+        transform: rotate(1deg);
+    }
+}
+
+body.theme-rock .btn-primary:active {
+    animation: rockShake 0.2s ease-in-out;
+}
+
+/* ==================== RESPONSIVE THÈMES ==================== */
+@media (max-width: 768px) {
+    body.theme-fun {
+        --accent-color: #ff9800;
+    }
+
+    body.theme-stars .hero::before {
+        display: none;
+    }
+}
